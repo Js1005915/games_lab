@@ -1,3 +1,15 @@
+<?php 
+
+require __DIR__ . '/includes/functions.php';
+$csvPath = __DIR__ . '/games/games.csv';
+$rows = read_csv_rows($csvPath);
+
+
+
+
+?>
+
+
 
 
 <!DOCTYPE html>
@@ -8,6 +20,27 @@
     <title>Document</title>
 </head>
 <body>
-    
+
+
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Console</th>
+            <td>Price</td>
+        </tr>
+        <?php foreach($rows as $row): ?>
+            <tr>
+                <td><?= esc_html($row[0]) ?></td>
+                <td><?= esc_html($row[1]) ?></td>
+                <td>$<?= esc_html(number_format((float)$row[2], 2)) ?></td>
+            </tr>
+        <?php endforeach; ?>    
+        
+
+    </table>
+
+
+
 </body>
 </html>
